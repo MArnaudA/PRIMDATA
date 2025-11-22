@@ -216,6 +216,18 @@ testing = ["aiohttp (<3.10.0)", "aiohttp (>=3.6.2,<4.0.0)", "aioresponses", "cry
 urllib3 = ["packaging", "urllib3"]
 
 [[package]]
+name = "google-cloud"
+version = "0.34.0"
+description = "API Client library for Google Cloud"
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "google-cloud-0.34.0.tar.gz", hash = "sha256:01430187cf56df10a9ba775dd547393185d4b40741db0ea5889301f8e7a9d5d3"},
+    {file = "google_cloud-0.34.0-py2.py3-none-any.whl", hash = "sha256:fb1ab7b0548fe44b3d538041f0a374505b7f990d448a935ea36649c5ccab5acf"},
+]
+
+[[package]]
 name = "google-cloud-bigquery"
 version = "3.38.0"
 description = "Google BigQuery API client library"
@@ -649,4 +661,4 @@ zstd = ["zstandard (>=0.18.0)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "=3.11"
-content-hash = "4a47af257919465e5c1875ca97162d0a133a77c834b6ac6b3d150c893a884e4c"
+content-hash = "b14c18fd62e75f21427ef791e8097f0f57b3f1109439f895ad4b42b9ad0d515a"
