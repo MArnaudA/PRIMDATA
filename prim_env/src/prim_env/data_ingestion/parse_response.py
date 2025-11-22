@@ -163,6 +163,7 @@ def extract_and_write_csv_file(source_filepath: Path, dest_filename: str) -> Non
     write_csv(rows, Path(f"../../../data/parsed/{dest_filename}"))
 
     print(f"Wrote {len(rows)} rows to ../../../data/parsed/{dest_filename}")
+    return f"../../../data/parsed/{dest_filename}"
 
 
 if __name__ == "__main__":

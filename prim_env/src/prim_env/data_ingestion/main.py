@@ -2,7 +2,7 @@ from dotenv import load_dotenv
 import os
 from call_api import get_line_schedule
 from parse_response import extract_and_write_csv_file
-# from ingest_data import ingest_csv_file_to_bigquery
+from ingest_data import ingest_csv_file_to_bigquery
 
 
 HOST = "https://prim.iledefrance-mobilites.fr"
@@ -23,7 +23,7 @@ def main():
     parsed_data = extract_and_write_csv_file(source_file_path, f"{source_file_path.stem}.csv")
 
     # Step 3: Ingest the parsed data into BigQuery
-    # ingest_csv_file_to_bigquery(parsed_data)
+    ingest_csv_file_to_bigquery(parsed_data)
 
 if __name__ == "__main__":
     main()
