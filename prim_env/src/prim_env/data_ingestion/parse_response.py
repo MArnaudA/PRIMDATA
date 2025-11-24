@@ -154,17 +154,17 @@ def write_csv(rows: List[Dict[str, Any]], output_path: Path) -> None:
             writer.writerow(safe_row)
 
 
-def extract_and_write_csv_file(source_filepath: Path, dest_filename: str) -> None:
-    with open(source_filepath, "r", encoding="utf-8") as json_file:
-        data = json.load(json_file)
-
+def extract_and_write_csv_file(data: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Accept a parsed JSON dict (not a file) and return extracted rows."""
+    if not isinstance(data, dict):
+        raise TypeError("extract_and_write_csv_file expects a dict (parsed JSON).")
     rows = extract_rows(data)
+    return rows
 
-    write_csv(rows, Path(f"../../../data/parsed/{dest_filename}"))
-
-    print(f"Wrote {len(rows)} rows to ../../../data/parsed/{dest_filename}")
-    return f"../../../data/parsed/{dest_filename}"
 
 
 if __name__ == "__main__":
-    extract_and_write_csv_file(Path("../../../data/raw/20251105T213258_rerA.json"), "20251105T213258_rerA.csv")
+    with open("../../../data/raw/20251105T213258_rerA.json", "r", encoding="utf-8") as json_file:
+        rows = extract_and_write_csv_file(json_file)
+        print(f"Extracted {len(rows)} rows.")
+        print(rows[:2])  # print first 2 rows for inspection

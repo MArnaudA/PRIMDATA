@@ -72,9 +72,17 @@ def get_line_schedule(line_ref: str, api_token: str):
         # Return the parsed JSON content
         data = response.json()
 
+        line_names = {
+            "STIF:Line::C01742:": "RER_A",
+            "STIF:Line::C01743:": "RER_B",
+            "STIF:Line::C01727:": "RER_C",
+            "STIF:Line::C01728:": "RER_D",
+            "STIF:Line::C01729:": "RER_E",
+        }
+
         # Persist raw JSON to disk
         timestamp = datetime.now().strftime("%Y%m%dT%H%M%S")
-        filename = f"{timestamp}_rerA.json"
+        filename = f"{timestamp}_{line_names[line_ref]}.json"
         raw_dir = Path("../../../data/raw")
         raw_dir.mkdir(parents=True, exist_ok=True)
         file_path = raw_dir / filename

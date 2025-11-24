@@ -12,7 +12,7 @@ DATASET_ID = "donnees_ligne_raw"
 TABLE_ID = "api_data_table"
 TABLE_REF = f"{PROJECT_ID}.{DATASET_ID}.{TABLE_ID}"
 
-def ingest_csv_file_to_bigquery(csv_file_path: str, delimiter: str = ",", encoding: str = "utf-8-sig", batch_size: int = 500):
+def ingest_csv_file_to_bigquery(parsed_data: list[dict[str, any]], batch_size: int = 500):
     """
     Reads a local CSV file and streams rows into BigQuery using client.insert_rows_json.
 
@@ -22,22 +22,16 @@ def ingest_csv_file_to_bigquery(csv_file_path: str, delimiter: str = ",", encodi
     :param batch_size: Number of rows to send per BigQuery insert call.
     """
     try:
-        with open(csv_file_path, mode="r", encoding=encoding, newline="") as f:
-            reader = csv.DictReader(f, delimiter=delimiter)
-            # Ensure there is at least a header
-            if reader.fieldnames is None:
-                print("CSV file has no header row. Aborting.")
-                return
-
-            def batched_iterable(iterable: Iterable[dict], size: int):
-                batch = []
-                for item in iterable:
-                    batch.append(item)
-                    if len(batch) >= size:
-                        yield batch
-                        batch = []
-                if batch:
+        reader = parsed_data
+        def batched_iterable(iterable: Iterable[dict], size: int):
+            batch = []
+            for item in iterable:
+                batch.append(item)
+                if len(batch) >= size:
                     yield batch
+                    batch = []
+            if batch:
+                yield batch
 
             total_inserted = 0
             for batch in batched_iterable(reader, batch_size):
@@ -56,10 +50,5 @@ def ingest_csv_file_to_bigquery(csv_file_path: str, delimiter: str = ",", encodi
 
             print(f"Ingestion finished. Total successfully inserted rows: {total_inserted}")
 
-    except FileNotFoundError:
-        print(f"CSV file not found: {csv_file_path}")
     except Exception as e:
-        print(f"Unexpected error while ingesting CSV: {e}")
-
-if __name__ == "__main__":
-    ingest_csv_file_to_bigquery("../../../data/parsed/20251122T184315_rerA.csv")
+        print(f"Unexpected error while ingesting file: {e}")
